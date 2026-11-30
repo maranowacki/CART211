@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Mara Nowacki">
+  <meta name="description" content="A digital museum for unfinished artwork, abandoned projects and ideas that were never completed.">
+  <title>Museum of Unfinished Things</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&family=Nunito+Sans:wght@400;600;700&family=Share+Tech+Mono&family=Michroma&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Screen effects: faint scanlines + vignette over everything, and a lagging camera reticle that follows the cursor -->
+  <div class="screen-fx" aria-hidden="true"></div>
+  <div class="reticle" id="reticle" aria-hidden="true">
+    <span class="reticle-label" id="reticle-label">TRK 000,000</span>
+  </div>
+
+  <!-- Depth gauge: fills as you scroll down into the museum -->
+  <div class="depth-gauge" aria-hidden="true">
+    <span class="depth-cap">0 m</span>
+    <div class="depth-track">
+      <div class="depth-fill" id="depth-fill"></div>
+      <span class="depth-ticks"></span>
+      <div class="depth-marker" id="depth-marker">
+        <span class="depth-readout" id="depth-readout">&minus;000 m</span>
+      </div>
+    </div>
+    <span class="depth-cap">200 m</span>
+  </div>
+
+  <header class="navbar">
+    <a href="#home" class="logo">
+      <span class="logo-bubble tracker" aria-hidden="true">
+        <span class="iris-track"><span class="iris"><span class="pupil"></span></span></span>
+      </span>
+      MUT
+    </a>
+
+    <span class="rec-badge" aria-hidden="true">
+      <i class="rec-dot"></i> REC <span id="timecode">00:00:00</span>
+    </span>
+
+    <button class="menu-button" id="menu-button" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+
+    <nav>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#archive">Archive</a></li>
+        <li><a href="#exhibition">Exhibitions</a></li>
+        <li><a href="#submit" class="nav-button">Submit Artwork</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="clouds" aria-hidden="true"></div>
+
+      <!-- Aero "swoosh" waves -->
+      <svg class="swoosh" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="swoosh-a" x1="0" x2="1">
+            <stop offset="0" stop-color="#3fc3ef" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#3fc3ef" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#0a6fb8" stop-opacity=".2"/>
+          </linearGradient>
+          <linearGradient id="swoosh-b" x1="0" x2="1">
+            <stop offset="0" stop-color="#9be15d" stop-opacity="0"/>
+            <stop offset=".6" stop-color="#9be15d" stop-opacity=".45"/>
+            <stop offset="1" stop-color="#3fc3ef" stop-opacity=".15"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 250 C 360 120, 720 330, 1080 190 S 1440 120, 1440 120 L1440 320 L0 320Z" fill="url(#swoosh-a)"/>
+        <path d="M0 285 C 420 200, 760 320, 1100 245 S 1440 210, 1440 210 L1440 320 L0 320Z" fill="url(#swoosh-b)"/>
+        <path d="M0 230 C 380 110, 700 300, 1060 175 S 1440 100, 1440 100" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
+      </svg>
+
+      <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-text">
+          <p class="hero-tag"><i class="status-dot"></i> Now open. Always in progress.</p>
+          <h1>Museum of <span class="unfinished">Unfinish<span class="outline">ed</span></span> Things</h1>
+          <p class="subtitle">A place for everything that never became what it was supposed to be.</p>
+          <p class="intro">
+            We collect half-built sculptures, abandoned sketchbooks, broken code and experiments
+            that went sideways. Nothing here is scored, ranked or recommended. It is simply kept.
+          </p>
+          <a href="#exhibition" class="button button-large">Enter the Museum</a>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <svg class="eye-ring" viewBox="0 0 400 400">
+            <circle cx="200" cy="200" r="190" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 10"/>
+            <circle cx="200" cy="200" r="178" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="60 500" stroke-linecap="round"/>
+          </svg>
+
+          <div class="big-bubble tracker">
+            <span class="iris-track"><span class="iris"><span class="pupil"></span></span></span>
+            <span class="gloss"></span>
+          </div>
+
+          <div class="small-bubble bubble-one tracker">
+            <span class="iris-track"><span class="iris"><span class="pupil"></span></span></span>
+            <span class="gloss"></span>
+          </div>
+          <div class="small-bubble bubble-two tracker">
+            <span class="iris-track"><span class="iris"><span class="pupil"></span></span></span>
+            <span class="gloss"></span>
+          </div>
+          <div class="small-bubble bubble-three tracker">
+            <span class="iris-track"><span class="iris"><span class="pupil"></span></span></span>
+            <span class="gloss"></span>
+          </div>
+
+          <span class="hud hud-cam"><i class="rec-dot"></i> CAM 01 &middot; LOBBY</span>
+          <span class="hud hud-subject">SUBJECT <b id="visitor-id">VISITOR_0000</b></span>
+          <span class="hud hud-coords">X <span id="hud-x">000</span> &middot; Y <span id="hud-y">000</span> &middot; LOCK</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Nothing is ranked &#10022; Nothing is scored &#10022; Everything is kept &#10022; Your visit is also kept &#10022; Please keep moving &#10022;&nbsp;</span>
+        <span>Nothing is ranked &#10022; Nothing is scored &#10022; Everything is kept &#10022; Your visit is also kept &#10022; Please keep moving &#10022;&nbsp;</span>
+      </div>
+    </div>
+
+    <section class="section exhibition" id="exhibition">
+      <div class="container exhibition-grid">
+        <div class="frame">
+          <div class="feed">
+            <img src="assets/images/artwork/things-left-behind.jpg" alt="Featured artwork from the Things Left Behind exhibition">
+            <span class="feed-label feed-tl" aria-hidden="true">CAM 03 &mdash; GALLERY B</span>
+            <span class="feed-label feed-tr" aria-hidden="true"><i class="rec-dot"></i> LIVE</span>
+            <span class="feed-label feed-bl" aria-hidden="true" data-clock>0000-00-00 00:00:00</span>
+            <span class="feed-label feed-br" aria-hidden="true">ZOOM 1.0&times;</span>
+          </div>
+        </div>
+
+        <div class="glass-panel">
+          <p class="label">Exhibition No. 001</p>
+          <h2>Things Left Behind</h2>
+          <p class="exhibition-subtitle">A collection of abandoned ideas, unfinished projects, and forgotten experiments.</p>
+          <p>
+            Objects that were set down and never picked back up: a novel that stops on page nine,
+            a chair with three legs, a song saved as "final_v2_REAL". Each one is shown exactly
+            as it was left.
+          </p>
+          <a href="#archive" class="button">Explore Exhibition</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section archive" id="archive">
+      <div class="container">
+        <h2 class="section-title">Recently Archived</h2>
+        <p class="section-text">Listed in the order they arrived. Nothing is ranked.</p>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-image">
+              <img src="assets/images/artwork/untitled-sculpture.jpg" alt="Untitled Sculpture">
+              <span class="card-cam" aria-hidden="true">CAM 04</span>
+            </div>
+            <span class="category">Sculpture</span>
+            <h3>Untitled Sculpture</h3>
+            <div class="card-meta">
+              <p class="archive-number">MUT-001</p>
+              <span class="seen" aria-hidden="true">seen 0&times;</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-image">
+              <img src="assets/images/artwork/the-green-room.jpg" alt="The Green Room">
+              <span class="card-cam" aria-hidden="true">CAM 05</span>
+            </div>
+            <span class="category">Painting</span>
+            <h3>The Green Room</h3>
+            <div class="card-meta">
+              <p class="archive-number">MUT-002</p>
+              <span class="seen" aria-hidden="true">seen 0&times;</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-image">
+              <img src="assets/images/artwork/almost-a-garden.jpg" alt="Almost a Garden">
+              <span class="card-cam" aria-hidden="true">CAM 06</span>
+            </div>
+            <span class="category">Installation</span>
+            <h3>Almost a Garden</h3>
+            <div class="card-meta">
+              <p class="archive-number">MUT-003</p>
+              <span class="seen" aria-hidden="true">seen 0&times;</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-image">
+              <img src="assets/images/artwork/project-017.jpg" alt="Project 017">
+              <span class="card-cam" aria-hidden="true">CAM 07</span>
+            </div>
+            <span class="category">Digital</span>
+            <h3>Project 017</h3>
+            <div class="card-meta">
+              <p class="archive-number">MUT-004</p>
+              <span class="seen" aria-hidden="true">seen 0&times;</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section philosophy" id="about">
+      <div class="rays" aria-hidden="true"></div>
+      <div class="container">
+        <h2 class="section-title">Not everything needs to be finished.</h2>
+        <p class="section-text">
+          In a world where creativity is constantly measured through likes, views, and engagement,
+          we believe that unfinished ideas deserve a place of their own.
+        </p>
+
+        <div class="features">
+          <div class="feature">
+            <div class="feature-icon">&#9998;</div>
+            <h3>Art over engagement</h3>
+            <p>Work is shown because it exists, not because it performed well.</p>
+          </div>
+
+          <div class="feature">
+            <div class="feature-icon green">&#10047;</div>
+            <h3>Experimentation over perfection</h3>
+            <p>A failed attempt can teach more than a perfect copy.</p>
+          </div>
+
+          <div class="feature">
+            <div class="feature-icon teal">&#10022;</div>
+            <h3>Discovery over popularity</h3>
+            <p>No feed decides what you see next. You wander and find things.</p>
+          </div>
+        </div>
+
+        <blockquote class="quote">
+          "Not everything we create needs to be seen, liked, measured, or finished to have value."
+          <span class="quote-log" aria-hidden="true">&mdash; logged <span data-clock>0000-00-00 00:00:00</span></span>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="submit" id="submit">
+      <div class="container glass-panel submit-panel">
+        <span class="label label-offline" aria-hidden="true"><i class="rec-dot"></i> Intake offline</span>
+        <h2>Have something you never finished?</h2>
+        <p>Submissions open with the next part of the museum.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#home" class="logo logo-light">
+          <span class="logo-bubble tracker" aria-hidden="true">
+            <span class="iris-track"><span class="iris"><span class="pupil"></span></span></span>
+          </span>
+          MUT
+        </a>
+        <p class="footer-text">
+          The Museum of Unfinished Things is a digital museum for abandoned projects,
+          failed experiments and ideas that were never completed.
+        </p>
+      </div>
+
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#archive">Archive</a></li>
+        <li><a href="#exhibition">Exhibitions</a></li>
+        <li><a href="#submit">Submit Artwork</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+
+      <!-- A quiet readout of the visit. Nothing is sent anywhere; it only lives on this page. -->
+      <div class="session" aria-hidden="true">
+        <p class="session-title"><i class="rec-dot"></i> End of recording</p>
+        <dl>
+          <div><dt>Time observed</dt><dd id="obs-time">00:00:00</dd></div>
+          <div><dt>Sections viewed</dt><dd id="obs-sections">0 / 5</dd></div>
+          <div><dt>Cursor travelled</dt><dd id="obs-distance">0 px</dd></div>
+          <div><dt>Works looked at</dt><dd id="obs-looks">0</dd></div>
+          <div><dt>Deepest point</dt><dd id="obs-depth">0 m</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <p class="copyright">&copy; <span id="year">2026</span> Museum of Unfinished Things. Designed and built by Mara Nowacki.</p>
+  </footer>
+
+  <!-- Enlarged view: opens when an exhibition or archived work is clicked -->
+  <dialog class="zoom-view" id="zoom-view" aria-labelledby="zoom-title">
+    <div class="zoom-panel">
+      <div class="feed zoom-feed" id="zoom-feed">
+        <img id="zoom-img" src="" alt="">
+        <span class="feed-label feed-tl" aria-hidden="true" id="zoom-cam">CAM 00</span>
+        <span class="feed-label feed-tr" aria-hidden="true"><i class="rec-dot"></i> TRACKING</span>
+        <span class="feed-label feed-bl" aria-hidden="true" data-clock>0000-00-00 00:00:00</span>
+        <span class="feed-label feed-br" aria-hidden="true">ZOOM <span id="zoom-level">1.0</span>&times;</span>
+      </div>
+
+      <div class="zoom-info">
+        <div>
+          <span class="category" id="zoom-category"></span>
+          <h2 id="zoom-title"></h2>
+          <p class="archive-number" id="zoom-number"></p>
+        </div>
+        <button class="zoom-close" id="zoom-close" aria-label="Close enlarged view">&times;</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
