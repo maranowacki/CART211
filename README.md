@@ -1,2 +1,2 @@
-# CART211
-Live site: https://maranowacki.github.io/CART211/
+# CART211 Final Project
+[View The Site Online](https://maranowacki.github.io/CART211/)
