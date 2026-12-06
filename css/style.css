@@ -1,12 +1,4 @@
-/* =========================================================
-   Museum of Unfinished Things
-   Frutiger Aero, but something is watching.
-   Clean sky, glossy glass and bubbles on the surface;
-   cameras, timestamps and tracking underneath.
-   ========================================================= */
-
 :root {
-  /* Aero palette */
   --ice: #f3fbff;
   --sky: #cdeeff;
   --aqua: #3fc3ef;
@@ -17,11 +9,9 @@
   --lime: #9be15d;
   --white: #ffffff;
 
-  /* Surveillance accents */
   --rec: #ff3552;
   --hud: #0a6fb8;
 
-  /* Glass */
   --glass: rgba(255, 255, 255, 0.62);
   --glass-strong: linear-gradient(to bottom, rgba(255, 255, 255, 0.92), rgba(225, 246, 255, 0.78));
   --rim: rgba(255, 255, 255, 0.9);
@@ -74,8 +64,6 @@ a {
   max-width: 1150px;
   margin: 0 auto;
 }
-
-/* ---------- Screen effects ---------- */
 
 .screen-fx {
   position: fixed;
@@ -153,8 +141,6 @@ a {
   }
 }
 
-/* ---------- Shared bits ---------- */
-
 .rec-dot {
   display: inline-block;
   width: 8px;
@@ -172,8 +158,6 @@ a {
   }
 }
 
-/* An eye, built from a glossy bubble. Used for the logo, the hero and the footer.
-   .iris-track is moved by JS to follow the cursor; .iris blinks; .pupil dilates. */
 .tracker {
   position: relative;
   overflow: hidden;
@@ -236,8 +220,6 @@ body.interested .pupil {
   pointer-events: none;
 }
 
-/* ---------- Depth gauge ---------- */
-
 .depth-gauge {
   position: fixed;
   top: 50%;
@@ -281,7 +263,6 @@ body.interested .pupil {
   right: 0;
   height: 0%;
   border-radius: 10px;
-  /* sky at the surface, navy at the bottom */
   background:
     linear-gradient(to right, rgba(255, 255, 255, 0.5), transparent 45%),
     linear-gradient(to bottom, #9fdcfb, #3fc3ef 30%, #0a6fb8 65%, #062641);
@@ -334,8 +315,6 @@ body.interested .pupil {
 .depth-marker.deep .depth-readout {
   border-right-color: var(--rec);
 }
-
-/* ---------- Navbar ---------- */
 
 .navbar {
   position: fixed;
@@ -448,8 +427,6 @@ nav {
   cursor: pointer;
 }
 
-/* ---------- Glossy Aero button ---------- */
-
 .button {
   position: relative;
   display: inline-block;
@@ -470,7 +447,6 @@ nav {
 }
 
 .button::before {
-  /* the shiny top half */
   content: "";
   position: absolute;
   top: 2px;
@@ -483,7 +459,6 @@ nav {
 }
 
 .button::after {
-  /* a tiny red recording light inside every button */
   content: "";
   display: inline-block;
   width: 7px;
@@ -506,8 +481,6 @@ nav {
   font-size: 19px;
 }
 
-/* ---------- Hero ---------- */
-
 .hero {
   position: relative;
   min-height: 100vh;
@@ -521,7 +494,6 @@ nav {
 }
 
 .hero::before {
-  /* faint grid, like a camera calibration overlay */
   content: "";
   position: absolute;
   inset: 0;
@@ -599,7 +571,6 @@ nav {
   letter-spacing: -0.01em;
   text-transform: uppercase;
   margin-bottom: 26px;
-  /* chrome-glass lettering */
   background: linear-gradient(to bottom, #0a4f86 0%, #0a6fb8 45%, #3fc3ef 52%, #0b8fd4 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -612,7 +583,6 @@ nav {
 }
 
 .outline {
-  /* the letters that never got filled in */
   display: inline-block;
   background: linear-gradient(to bottom, #ffffff, #e2f5ff);
   -webkit-background-clip: text;
@@ -642,8 +612,6 @@ nav {
   color: var(--muted);
   margin-bottom: 32px;
 }
-
-/* The watching eye */
 
 .hero-art {
   position: relative;
@@ -767,8 +735,6 @@ nav {
   left: 0;
 }
 
-/* Rising bubbles (made in JS). Some of them have eyes. */
-
 .bubbles {
   position: absolute;
   inset: 0;
@@ -796,8 +762,6 @@ nav {
     transform: translateY(-115vh);
   }
 }
-
-/* ---------- Ticker ---------- */
 
 .ticker {
   position: relative;
@@ -830,8 +794,6 @@ nav {
     transform: translateX(-50%);
   }
 }
-
-/* ---------- Sections ---------- */
 
 .section {
   position: relative;
@@ -879,8 +841,6 @@ nav {
   border-left: 3px solid var(--aqua);
 }
 
-/* Exhibition: a live camera feed */
-
 .exhibition {
   background:
     radial-gradient(ellipse at 20% 30%, rgba(63, 195, 239, 0.22), transparent 55%),
@@ -916,7 +876,6 @@ nav {
   filter: saturate(0.7) contrast(1.05) hue-rotate(-8deg) brightness(1.04);
 }
 
-/* scanlines + bluish tint on every camera image */
 .feed::before,
 .card-image::before {
   content: "";
@@ -929,7 +888,6 @@ nav {
     linear-gradient(to bottom, rgba(63, 195, 239, 0.12), rgba(10, 111, 184, 0.18));
 }
 
-/* viewfinder corner brackets */
 .feed::after,
 .card-image::after {
   content: "";
@@ -991,8 +949,6 @@ nav {
 .glass-panel p {
   margin-bottom: 25px;
 }
-
-/* Archive: a wall of monitors */
 
 .archive {
   background:
@@ -1112,7 +1068,6 @@ nav {
   color: var(--rec);
 }
 
-/* No image? Show a dead camera feed instead of a broken icon. */
 .no-signal img {
   display: none;
 }
@@ -1146,8 +1101,6 @@ nav {
     background-position: 3px 1px, 0 2px, 0 0;
   }
 }
-
-/* Philosophy: the deep end */
 
 .philosophy {
   overflow: hidden;
@@ -1265,8 +1218,6 @@ nav {
   color: var(--muted);
 }
 
-/* Submit */
-
 .submit {
   padding: 0 0 90px;
   background: #062641;
@@ -1295,8 +1246,6 @@ nav {
   background: rgba(255, 53, 82, 0.08);
   border-left-color: var(--rec);
 }
-
-/* ---------- Footer: end of recording ---------- */
 
 .footer {
   padding: 56px 0 25px;
@@ -1377,8 +1326,6 @@ nav {
   font-size: 15px;
 }
 
-/* ---------- Enlarged view ---------- */
-
 .frame,
 .card {
   cursor: zoom-in;
@@ -1437,7 +1384,6 @@ nav {
 
 .zoom-feed img {
   object-fit: contain;
-  /* the camera slowly pushes in */
   animation: push-in 12s ease-out forwards;
 }
 
@@ -1502,8 +1448,6 @@ nav {
 body.zoom-open {
   overflow: hidden;
 }
-
-/* ---------- Responsive ---------- */
 
 @media (max-width: 950px) {
   .menu-button {
@@ -1667,7 +1611,6 @@ body.zoom-open {
   }
 }
 
-/* Respect people who don't want things moving around */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

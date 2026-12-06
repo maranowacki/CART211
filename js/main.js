@@ -1,5 +1,3 @@
-/* ---------- Mobile menu ---------- */
-
 const menuButton = document.getElementById("menu-button");
 const navLinks = document.getElementById("nav-links");
 
@@ -18,8 +16,6 @@ navLinks.querySelectorAll("a").forEach(function (link) {
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ---------- Helpers ---------- */
-
 function pad(n, size) {
   return String(n).padStart(size || 2, "0");
 }
@@ -35,8 +31,6 @@ function makeEye(el) {
   el.classList.add("tracker");
   el.innerHTML = '<span class="iris-track"><span class="iris"><span class="pupil"></span></span></span>';
 }
-
-/* ---------- Rising bubbles (about a third of them are watching) ---------- */
 
 const bubbleArea = document.getElementById("bubbles");
 const numberOfBubbles = 16;
@@ -59,8 +53,6 @@ for (let i = 0; i < numberOfBubbles; i++) {
   bubbleArea.appendChild(bubble);
 }
 
-/* ---------- Eyes that follow the cursor ---------- */
-
 let mouseX = window.innerWidth / 2;
 let mouseY = window.innerHeight / 3;
 let hasMouse = false;
@@ -79,7 +71,6 @@ function updateEyes() {
     const dy = mouseY - cy;
     const distance = Math.hypot(dx, dy) || 1;
 
-    // how far the iris can travel inside its bubble
     const maxTravel = box.width * 0.22;
     const travel = Math.min(distance / 6, maxTravel);
 
@@ -88,7 +79,6 @@ function updateEyes() {
   });
 }
 
-// On touch screens there is no cursor, so the eyes look around on their own.
 function wander() {
   if (!hasMouse) {
     mouseX = Math.random() * window.innerWidth;
@@ -98,7 +88,6 @@ function wander() {
   setTimeout(wander, 1600 + Math.random() * 2200);
 }
 
-// Every so often, one eye blinks.
 function blink() {
   const irises = document.querySelectorAll(".iris");
   if (irises.length) {
@@ -110,8 +99,6 @@ function blink() {
   }
   setTimeout(blink, 1200 + Math.random() * 2600);
 }
-
-/* ---------- Reticle that trails the cursor ---------- */
 
 const reticle = document.getElementById("reticle");
 const reticleLabel = document.getElementById("reticle-label");
@@ -145,7 +132,6 @@ document.addEventListener("mouseleave", function () {
 window.addEventListener("scroll", updateEyes, { passive: true });
 
 function followCursor() {
-  // the reticle lags a little behind, like a camera trying to keep up
   const ease = reduceMotion ? 1 : 0.12;
   reticleX += (mouseX - reticleX) * ease;
   reticleY += (mouseY - reticleY) * ease;
@@ -160,7 +146,6 @@ function followCursor() {
   requestAnimationFrame(followCursor);
 }
 
-// The reticle "locks on" to links, buttons and artworks, and the eyes get interested.
 document.querySelectorAll("a, button, .card, .frame").forEach(function (el) {
   el.addEventListener("mouseenter", function () {
     reticle.classList.add("locked");
@@ -171,8 +156,6 @@ document.querySelectorAll("a, button, .card, .frame").forEach(function (el) {
     document.body.classList.remove("interested");
   });
 });
-
-/* ---------- Cards quietly count how often you look at them ---------- */
 
 let totalLooks = 0;
 const looksOutput = document.getElementById("obs-looks");
@@ -194,8 +177,6 @@ document.querySelectorAll(".card").forEach(function (card) {
   });
 });
 
-/* ---------- Missing images become dead camera feeds ---------- */
-
 function showNoSignalOn(holder) {
   if (holder.classList.contains("no-signal")) return;
   holder.classList.add("no-signal");
@@ -216,8 +197,6 @@ document.querySelectorAll(".frame .feed img, .card-image img").forEach(function 
     showNoSignal();
   }
 });
-
-/* ---------- Clocks, timecode and the session readout ---------- */
 
 const startTime = Date.now();
 const timecode = document.getElementById("timecode");
@@ -241,8 +220,6 @@ function tick() {
   });
 }
 
-/* ---------- Which sections have been seen ---------- */
-
 const sections = document.querySelectorAll("main section");
 const viewedSections = new Set();
 const obsSections = document.getElementById("obs-sections");
@@ -262,9 +239,7 @@ if ("IntersectionObserver" in window) {
   });
 }
 
-/* ---------- Depth gauge ---------- */
-
-const maxDepth = 200; // metres at the very bottom of the page
+const maxDepth = 200;
 const depthFill = document.getElementById("depth-fill");
 const depthMarker = document.getElementById("depth-marker");
 const depthReadout = document.getElementById("depth-readout");
@@ -289,15 +264,12 @@ function updateDepth() {
 }
 
 function sizeGauge() {
-  // keeps the fill's colour gradient fixed to the whole tube, so it darkens as it grows
   depthTrack.style.setProperty("--gauge-h", depthTrack.offsetHeight + "px");
   updateDepth();
 }
 
 window.addEventListener("scroll", updateDepth, { passive: true });
 window.addEventListener("resize", sizeGauge);
-
-/* ---------- Click an exhibition to enlarge it ---------- */
 
 const zoomView = document.getElementById("zoom-view");
 const zoomFeed = document.getElementById("zoom-feed");
@@ -325,7 +297,6 @@ function openZoom(details, opener) {
   zoomCategory.textContent = details.category;
   zoomNumber.textContent = details.number;
 
-  // restart the slow push-in animation each time
   zoomImg.style.animation = "none";
   void zoomImg.offsetWidth;
   zoomImg.style.animation = "";
@@ -338,7 +309,6 @@ function openZoom(details, opener) {
   document.body.classList.add("zoom-open");
   zoomClose.focus();
 
-  // the camera "zooms in": 1.0x up to 4.0x
   let level = 1;
   clearInterval(zoomTimer);
   zoomLevel.textContent = "1.0";
@@ -361,7 +331,6 @@ zoomView.addEventListener("close", function () {
 
 zoomClose.addEventListener("click", closeZoom);
 
-// clicking the dark area outside the panel closes it
 zoomView.addEventListener("click", function (event) {
   if (event.target === zoomView) closeZoom();
 });
@@ -390,7 +359,6 @@ function makeZoomable(el, getDetails) {
   });
 }
 
-// the featured exhibition
 const featuredFrame = document.querySelector(".exhibition .frame");
 const featuredPanel = document.querySelector(".exhibition .glass-panel");
 
@@ -407,7 +375,6 @@ makeZoomable(featuredFrame, function () {
   };
 });
 
-// every archived work
 document.querySelectorAll(".card").forEach(function (card) {
   makeZoomable(card, function () {
     const img = card.querySelector("img");
@@ -422,8 +389,6 @@ document.querySelectorAll(".card").forEach(function (card) {
     };
   });
 });
-
-/* ---------- Start everything ---------- */
 
 document.getElementById("visitor-id").textContent = "VISITOR_" + pad(Math.floor(Math.random() * 10000), 4);
 document.getElementById("year").textContent = new Date().getFullYear();

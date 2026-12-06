@@ -13,13 +13,11 @@
 </head>
 <body>
 
-  <!-- Screen effects: faint scanlines + vignette over everything, and a lagging camera reticle that follows the cursor -->
   <div class="screen-fx" aria-hidden="true"></div>
   <div class="reticle" id="reticle" aria-hidden="true">
     <span class="reticle-label" id="reticle-label">TRK 000,000</span>
   </div>
 
-  <!-- Depth gauge: fills as you scroll down into the museum -->
   <div class="depth-gauge" aria-hidden="true">
     <span class="depth-cap">0 m</span>
     <div class="depth-track">
@@ -62,7 +60,6 @@
     <section class="hero" id="home">
       <div class="clouds" aria-hidden="true"></div>
 
-      <!-- Aero "swoosh" waves -->
       <svg class="swoosh" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="swoosh-a" x1="0" x2="1">
@@ -289,7 +286,6 @@
         <li><a href="#about">About</a></li>
       </ul>
 
-      <!-- A quiet readout of the visit. Nothing is sent anywhere; it only lives on this page. -->
       <div class="session" aria-hidden="true">
         <p class="session-title"><i class="rec-dot"></i> End of recording</p>
         <dl>
@@ -305,7 +301,6 @@
     <p class="copyright">&copy; <span id="year">2026</span> Museum of Unfinished Things. Designed and built by Mara Nowacki for CART 211.</p>
   </footer>
 
-  <!-- Enlarged view: opens when an exhibition or archived work is clicked -->
   <dialog class="zoom-view" id="zoom-view" aria-labelledby="zoom-title">
     <div class="zoom-panel">
       <div class="feed zoom-feed" id="zoom-feed">
