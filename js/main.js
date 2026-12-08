@@ -112,7 +112,6 @@ let lastY = null;
 
 let wanderResumeTimer = null;
 
-// One function for every kind of pointer: mouse, pen or finger.
 function trackPointer(x, y) {
   clearTimeout(wanderResumeTimer);
   hasMouse = true;
@@ -129,8 +128,6 @@ function trackPointer(x, y) {
   updateEyes();
 }
 
-// A finger lifted: hide the reticle, and let the eyes wander again
-// after a short pause (a mouse stays "present" until it leaves).
 function releaseTouch() {
   lastX = null;
   lastY = null;
@@ -141,15 +138,13 @@ function releaseTouch() {
   }, 2500);
 }
 
-// pointerdown: a tap makes the eyes look at the finger straight away.
 window.addEventListener("pointerdown", function (event) {
   if (event.pointerType === "touch") {
-    lastX = null; // don't count the jump from the last touch as distance
+    lastX = null;
   }
   trackPointer(event.clientX, event.clientY);
 });
 
-// pointermove: mouse movement, pen movement and finger drags.
 window.addEventListener("pointermove", function (event) {
   trackPointer(event.clientX, event.clientY);
 });
@@ -158,10 +153,6 @@ window.addEventListener("pointerup", function (event) {
   if (event.pointerType === "touch") releaseTouch();
 });
 
-// When a swipe turns into a page scroll, the browser sends pointercancel
-// and stops sending pointermove. Touch events keep coming during the
-// scroll, so a passive touchmove keeps the eyes on the finger without
-// blocking scrolling.
 let touchScrolling = false;
 
 window.addEventListener("pointercancel", function (event) {
@@ -181,7 +172,6 @@ window.addEventListener("touchend", function (event) {
   }
 }, { passive: true });
 
-// Mouse left the window: relatedTarget is null when the pointer exits the page.
 document.addEventListener("pointerout", function (event) {
   if (event.pointerType === "mouse" && !event.relatedTarget) {
     reticle.classList.remove("visible");
