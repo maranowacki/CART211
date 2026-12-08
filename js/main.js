@@ -57,12 +57,31 @@ let mouseX = window.innerWidth / 2;
 let mouseY = window.innerHeight / 3;
 let hasMouse = false;
 
-function updateEyes() {
-  document.querySelectorAll(".tracker").forEach(function (eye) {
-    const track = eye.querySelector(".iris-track");
-    if (!track) return;
+const eyes = Array.from(document.querySelectorAll(".tracker"))
+  .map(function (eye) {
+    return { eye: eye, track: eye.querySelector(".iris-track") };
+  })
+  .filter(function (item) {
+    return item.track;
+  });
 
-    const box = eye.getBoundingClientRect();
+let eyesQueued = false;
+
+function updateEyes() {
+  if (eyesQueued) return;
+  eyesQueued = true;
+  requestAnimationFrame(drawEyes);
+}
+
+function drawEyes() {
+  eyesQueued = false;
+
+  const boxes = eyes.map(function (item) {
+    return item.eye.getBoundingClientRect();
+  });
+
+  eyes.forEach(function (item, i) {
+    const box = boxes[i];
     if (box.bottom < 0 || box.top > window.innerHeight) return;
 
     const cx = box.left + box.width / 2;
@@ -74,8 +93,8 @@ function updateEyes() {
     const maxTravel = box.width * 0.22;
     const travel = Math.min(distance / 6, maxTravel);
 
-    track.style.setProperty("--x", (dx / distance) * travel + "px");
-    track.style.setProperty("--y", (dy / distance) * travel + "px");
+    item.track.style.setProperty("--x", (dx / distance) * travel + "px");
+    item.track.style.setProperty("--y", (dy / distance) * travel + "px");
   });
 }
 
@@ -112,7 +131,7 @@ let lastY = null;
 
 let wanderResumeTimer = null;
 
-function trackPointer(x, y) {
+function trackPointer(x, y, hideReticle) {
   clearTimeout(wanderResumeTimer);
   hasMouse = true;
   mouseX = x;
@@ -124,7 +143,7 @@ function trackPointer(x, y) {
   lastX = mouseX;
   lastY = mouseY;
 
-  reticle.classList.add("visible");
+  reticle.classList.toggle("visible", !hideReticle);
   updateEyes();
 }
 
@@ -156,13 +175,16 @@ window.addEventListener("pointerup", function (event) {
 let touchScrolling = false;
 
 window.addEventListener("pointercancel", function (event) {
-  if (event.pointerType === "touch") touchScrolling = true;
+  if (event.pointerType === "touch") {
+    touchScrolling = true;
+    reticle.classList.remove("visible");
+  }
 });
 
 window.addEventListener("touchmove", function (event) {
   if (!touchScrolling) return;
   const touch = event.touches[0];
-  if (touch) trackPointer(touch.clientX, touch.clientY);
+  if (touch) trackPointer(touch.clientX, touch.clientY, true);
 }, { passive: true });
 
 window.addEventListener("touchend", function (event) {
